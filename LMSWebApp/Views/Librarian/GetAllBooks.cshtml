@@ -1,56 +1,89 @@
-﻿@model IEnumerable<DataAccessLayer.Models.Book>
+@model IEnumerable<DataAccessLayer.Models.Book>
 
 @{
-    ViewData["Title"] = "GetAllBooks";
+    ViewData["Title"] = "All Books";
     Layout = "~/Views/Shared/_LibrarianLayout.cshtml";
 }
 
-<h4>GetAllBooks</h4>
+<header class="mb-stack-lg text-center md:text-left mt-stack-md flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>
+        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-secondary text-4xl" data-icon="inventory_2">inventory_2</span>
+            All Books
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant italic">Manage the complete list of books in the library.</p>
+    </div>
+    <a asp-action="AddBooks" class="bg-secondary text-on-secondary font-label-sm uppercase tracking-widest py-3 px-6 hover:bg-secondary-container transition-colors duration-300 flex items-center gap-2">
+        <span class="material-symbols-outlined" data-icon="add">add</span> Add New Book
+    </a>
+</header>
 
-<p>
-    <a asp-action="AddBooks">Add New Book</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Category)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Author)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.AvailableCopies)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Category)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Author)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.AvailableCopies)
-            </td>
-            <td>
-                    <a asp-action="UpdateBook" asp-route-id="@item.BookId">Edit</a>|
-
-                    
-                    <a asp-action="GetBookByID" asp-route-id="@item.BookId">Details</a> 
-                @* <a asp-action="Delete" asp-route-id="@item.BookId">Delete</a>  *@
-            </td>
-        </tr>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="w-full text-center text-primary mb-8 border border-secondary p-4 bg-secondary-container/20">
+        @TempData["SuccessMessage"]
+    </div>
 }
-    </tbody>
-</table>
+
+<section class="bg-surface p-8 deckle-edge shadow-xl flex flex-col relative overflow-hidden">
+    <div class="overflow-x-auto relative z-10 w-full">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/3">Title & Author</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/4">Category</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/6 text-center">Available Copies</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/4 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md text-body-md text-primary">
+            @foreach (var item in Model) {
+                <tr class="hover:bg-secondary-container/10 transition-colors">
+                    <td class="py-4 ledger-line">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-secondary text-xl" data-icon="auto_stories">auto_stories</span>
+                            <div>
+                                <span class="font-body-lg font-bold">@Html.DisplayFor(modelItem => item.Title)</span>
+                                <span class="text-on-surface-variant text-sm block italic mt-1">@Html.DisplayFor(modelItem => item.Author)</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 ledger-line">
+                        <span class="font-label-sm uppercase tracking-widest text-secondary border border-secondary/30 px-3 py-1 bg-surface-variant/50">
+                            @Html.DisplayFor(modelItem => item.Category)
+                        </span>
+                    </td>
+                    <td class="py-4 ledger-line text-center">
+                        @if (item.AvailableCopies > 0) {
+                            <span class="font-label-sm uppercase tracking-widest text-primary bg-primary-fixed px-3 py-1">
+                                @item.AvailableCopies
+                            </span>
+                        } else {
+                            <span class="font-label-sm uppercase tracking-widest text-error border border-error/50 px-3 py-1">
+                                0
+                            </span>
+                        }
+                    </td>
+                    <td class="py-4 ledger-line text-right">
+                        <div class="flex justify-end gap-4">
+                            <a asp-action="GetBookByID" asp-route-id="@item.BookId" class="text-on-surface-variant hover:text-secondary transition-colors" title="View Details">
+                                <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                            </a>
+                            <a asp-action="UpdateBook" asp-route-id="@item.BookId" class="text-on-surface-variant hover:text-secondary transition-colors" title="Edit Book">
+                                <span class="material-symbols-outlined" data-icon="edit_document">edit_document</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any()) {
+                <tr>
+                    <td colspan="4" class="py-8 text-center italic text-on-surface-variant">
+                        The book list is empty.
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

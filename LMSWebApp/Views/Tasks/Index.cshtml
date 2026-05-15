@@ -1,32 +1,38 @@
-﻿@{
-    ViewData["Title"] = "Index";
+@{
+    ViewData["Title"] = "Background Tasks";
 }
 
-<h1>Index</h1>
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Service type</th>
-            <th>First Instance ID</th>
-            <th>Second Instance ID</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Transient</td>
-            <td>@ViewBag.Transient1</td>
-            <td>@ViewBag.Transient2</td>
-        </tr>
-        <tr>
-            <td>Scoped</td>
-            <td>@ViewBag.Scoped1</td>
-            <td>@ViewBag.Scoped2</td>
-        </tr>
-        <tr>
-            <td>Singleton</td>
-            <td>@ViewBag.Singleton1</td>
-            <td>@ViewBag.Singleton2</td>
-        </tr>
-    </tbody>
-</table>
+<div class="lms-page-header">
+    <h1>Background Tasks Status</h1>
+</div>
 
+<div class="lms-card p-0 mt-4">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th>Service Type</th>
+                    <th>First Instance ID</th>
+                    <th>Second Instance ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-bold"><span class="badge bg-primary">Transient</span></td>
+                    <td class="text-muted"><code>@ViewBag.Transient1</code></td>
+                    <td class="text-muted"><code>@ViewBag.Transient2</code></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold"><span class="badge bg-secondary">Scoped</span></td>
+                    <td class="text-muted"><code>@ViewBag.Scoped1</code></td>
+                    <td class="text-muted"><code>@ViewBag.Scoped2</code></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold"><span class="badge bg-dark">Singleton</span></td>
+                    <td class="text-muted"><code>@ViewBag.Singleton1</code></td>
+                    <td class="text-muted"><code>@ViewBag.Singleton2</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

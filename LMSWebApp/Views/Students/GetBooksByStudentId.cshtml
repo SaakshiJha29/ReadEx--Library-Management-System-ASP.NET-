@@ -1,54 +1,83 @@
-﻿@model IEnumerable<DataAccessLayer.Models.BookRequest>
+@model IEnumerable<DataAccessLayer.Models.BookRequest>
 
 @{
-    ViewData["Title"] = "GetBooksByStudentId";
+    ViewData["Title"] = "My Books";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
 }
 
-<h4>Requested Books List</h4>
+<header class="mb-stack-lg text-center md:text-left mt-stack-md">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="history_edu">history_edu</span>
+        My Books
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">View the books you have requested or borrowed.</p>
+</header>
 
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.AssignedBook.Title)
-            </th>
-           
-            <th>
-                @Html.DisplayNameFor(model => model.FromDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ToDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.RequestStatus)
-            </th>
-           
-            @* <th></th> *@
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.AssignedBook.Title)
-            </td>
-            <td>
-                    @Html.DisplayFor(modelItem => item.FromDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ToDate)
-            </td>
-            <td>
-                    @Html.DisplayFor(modelItem => item.RequestStatus)
-            </td>
-            @* <td>
-                <a asp-action="Edit" asp-route-id="@item.BookId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.BookId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.BookId">Delete</a>
-            </td> *@
-        </tr>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="w-full text-center text-primary mb-8 border border-secondary p-4 bg-secondary-container/20">
+        @TempData["SuccessMessage"]
+    </div>
 }
-    </tbody>
-</table>
+
+<section class="bg-surface p-8 deckle-edge flex flex-col shadow-xl">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-2/5">Title & Author</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/5">Borrow Date</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/5">Return Date</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/5 text-right">Status</th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md text-body-md text-primary italic">
+            @foreach (var item in Model) {
+                <tr class="hover:bg-secondary-container/10 transition-colors">
+                    <td class="py-4 ledger-line">
+                        <span class="font-body-lg font-bold not-italic block">@(item.AssignedBook?.Title)</span>
+                    </td>
+                    <td class="py-4 ledger-line text-on-surface-variant">
+                        @if (item.FromDate.HasValue) {
+                            @item.FromDate.Value.ToString("MMM dd, yyyy")
+                        } else {
+                            <span class="opacity-50">—</span>
+                        }
+                    </td>
+                    <td class="py-4 ledger-line text-on-surface-variant">
+                        @if (item.ToDate.HasValue) {
+                            @item.ToDate.Value.ToString("MMM dd, yyyy")
+                        } else {
+                            <span class="opacity-50">—</span>
+                        }
+                    </td>
+                    <td class="py-4 ledger-line text-right">
+                        @{
+                            var status = item.RequestStatus?.ToLower();
+                            if (status == "pending") {
+                                <span class="font-label-sm uppercase tracking-widest text-secondary border border-secondary/30 px-3 py-1 bg-surface-variant/50 not-italic">Pending</span>
+                            } else if (status == "approved") {
+                                <span class="font-label-sm uppercase tracking-widest text-primary bg-primary-fixed px-3 py-1 not-italic">Approved</span>
+                            } else if (status == "rejected") {
+                                <span class="font-label-sm uppercase tracking-widest text-error border border-error/50 px-3 py-1 not-italic">Rejected</span>
+                            } else if (status == "returned") {
+                                <span class="font-label-sm uppercase tracking-widest text-on-surface-variant border border-outline px-3 py-1 not-italic opacity-70">Returned</span>
+                            } else {
+                                <span class="font-label-sm uppercase tracking-widest text-secondary not-italic">@Html.DisplayFor(modelItem => item.RequestStatus)</span>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any()) {
+                <tr>
+                    <td colspan="4" class="py-8 text-center text-on-surface-variant">
+                        No books found. <br />
+                        <a asp-action="GetAllBooks" class="text-secondary uppercase tracking-widest hover:underline mt-2 inline-block font-label-sm not-italic">Browse All Books</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

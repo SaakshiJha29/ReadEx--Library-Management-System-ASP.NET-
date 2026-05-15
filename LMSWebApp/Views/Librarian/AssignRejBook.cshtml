@@ -1,63 +1,69 @@
-﻿@model DataAccessLayer.Models.BookRequest
+@model DataAccessLayer.Models.BookRequest
 
 @{
-    ViewData["Title"] = "AssignRejBook";
+    ViewData["Title"] = "Process Request";
     Layout = "~/Views/Shared/_LibrarianLayout.cshtml";
 }
 
-<h4>Assign Reject Book</h4>
+<header class="mb-stack-lg text-center md:text-left mt-stack-md">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="settings">settings</span>
+        Process Request
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">Approve or reject this book request.</p>
+</header>
 
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="AssignRejBook">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-              <input type="hidden" asp-for="BookId" />
-            <input type="hidden" asp-for="StudentID" />
-            <div class="form-group">
-                <label asp-for="FromDate" class="control-label"></label>
-                <input asp-for="FromDate" class="form-control"  />
-                <span asp-validation-for="FromDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ToDate" class="control-label"></label>
-                <input asp-for="ToDate" class="form-control"  />
-                <span asp-validation-for="ToDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="RequestStatus" class="control-label"></label>
-                <select asp-for="RequestStatus" class="form-control">
-                    <option value="Approved">Approved</option>
-                    <option value="Rejected">Reject</option>
-                    <option value="Returned">Return</option>
-                </select>
+<div class="flex justify-center w-full">
+    <section class="bg-surface p-8 md:p-12 deckle-edge shadow-xl relative overflow-hidden w-full max-w-2xl flex flex-col items-center">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAclZa0bbdz5zHtoem23AsD875Es9fom2AGaIVOJozlWWRYiaTh-B-RIE7EOIV6h8k_9irSuuacGTQ36o4U8k3iM5zkUA-akpCnJMD25avlBuNPUfrGH_TdC9snBzZTdwmTsYchGnu4xDQpRd4Jdxa8S9CaMeC5sH0dyMg9yjIFGvUohJdqXMVh_WUKGy1AI7WBs1Svi9R0TL6s6tDDMSexPOLhUSA-2DgQK_GsvSOWniJkJK7MzK9Uh1JEfOsK33Sb8HVTD_A6iAk'); background-size: cover; mix-blend-mode: multiply;"></div>
 
-                <span asp-validation-for="RequestStatus" class="text-danger"></span>
-            </div>
-            @* <div class="form-group">
-                <label asp-for="StudentID" class="control-label"></label>
-                <select asp-for="StudentID" class="form-control" asp-items="ViewBag.StudentID" disabled></select>
-                <span asp-validation-for="StudentID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="BookId" class="control-label"></label>
-                <select asp-for="BookId" class="form-control" asp-items="ViewBag.BookId" disabled></select>
-                <span asp-validation-for="BookId" class="text-danger"></span>
-            </div> *@
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
+        <div class="relative z-10 w-full">
+            <form asp-action="AssignRejBook" class="w-full flex flex-col gap-6">
+                <div asp-validation-summary="ModelOnly" class="text-error mb-3 font-label-sm uppercase tracking-widest"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="BookId" />
+                <input type="hidden" asp-for="StudentID" />
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="FromDate" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Borrow Date</label>
+                        <input asp-for="FromDate" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" type="date" />
+                        <span asp-validation-for="FromDate" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="ToDate" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Return Date</label>
+                        <input asp-for="ToDate" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" type="date" />
+                        <span asp-validation-for="ToDate" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                    </div>
+                </div>
 
-<div>
-    <a asp-action="GetAllReqBooks">Back to List</a>
+                <div class="flex flex-col gap-2 mt-4 p-6 bg-surface-variant/30 border border-secondary/20">
+                    <label asp-for="RequestStatus" class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg" data-icon="policy"></span> Decision
+                    </label>
+                    <select asp-for="RequestStatus" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors">
+                        <option value="Pending">Pending (On Hold)</option>
+                        <option value="Approved">Approved (Give Book)</option>
+                        <option value="Rejected">Rejected (Decline)</option>
+                        <option value="Returned">Returned (Mark Complete)</option>
+                    </select>
+                    <span asp-validation-for="RequestStatus" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                </div>
+
+                <button type="submit" class="mt-8 w-full py-3 border border-secondary bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-widest hover:bg-transparent hover:text-secondary transition-colors duration-300">
+                    Save Decision
+                </button>
+            </form>
+            
+            <div class="mt-8 text-center">
+                <a asp-action="GetAllReqBooks" class="font-label-sm text-label-sm text-secondary uppercase tracking-widest hover:underline flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-lg" data-icon="arrow_back"></span> Back to Requests
+                </a>
+            </div>
+        </div>
+    </section>
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

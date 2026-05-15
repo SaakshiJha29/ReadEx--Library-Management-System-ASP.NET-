@@ -1,49 +1,65 @@
-﻿@model DataAccessLayer.Models.Book
+@model DataAccessLayer.Models.Book
 
 @{
-    ViewData["Title"] = "Add Books";
+    ViewData["Title"] = "Add New Book";
     Layout = "~/Views/Shared/_LibrarianLayout.cshtml";
 }
 
-<h4>Add Book</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="AddBooks">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Category" class="control-label"></label>
-                <input asp-for="Category" class="form-control" />
-                <span asp-validation-for="Category" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Author" class="control-label"></label>
-                <input asp-for="Author" class="form-control" />
-                <span asp-validation-for="Author" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="AvailableCopies" class="control-label"></label>
-                <input asp-for="AvailableCopies" class="form-control" />
-                <span asp-validation-for="AvailableCopies" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
+<header class="mb-stack-lg text-center md:text-left mt-stack-md">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="library_add">library_add</span>
+        Add New Book
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">Add a new book to the library collection.</p>
+</header>
 
-<div>
-    <a asp-action="GetallBooks">Back to List</a>
+<div class="flex justify-center w-full">
+    <section class="bg-surface p-8 md:p-12 deckle-edge shadow-xl relative overflow-hidden w-full max-w-2xl flex flex-col items-center">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAclZa0bbdz5zHtoem23AsD875Es9fom2AGaIVOJozlWWRYiaTh-B-RIE7EOIV6h8k_9irSuuacGTQ36o4U8k3iM5zkUA-akpCnJMD25avlBuNPUfrGH_TdC9snBzZTdwmTsYchGnu4xDQpRd4Jdxa8S9CaMeC5sH0dyMg9yjIFGvUohJdqXMVh_WUKGy1AI7WBs1Svi9R0TL6s6tDDMSexPOLhUSA-2DgQK_GsvSOWniJkJK7MzK9Uh1JEfOsK33Sb8HVTD_A6iAk'); background-size: cover; mix-blend-mode: multiply;"></div>
+
+        <div class="relative z-10 w-full">
+            <form asp-action="AddBooks" class="w-full flex flex-col gap-6">
+                <div asp-validation-summary="ModelOnly" class="text-error mb-3 font-label-sm uppercase tracking-widest"></div>
+                
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Title" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Book Title</label>
+                    <input asp-for="Title" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" placeholder=" " required />
+                    <span asp-validation-for="Title" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Author" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Author / Creator</label>
+                        <input asp-for="Author" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" placeholder=" " required />
+                        <span asp-validation-for="Author" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Category" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Category</label>
+                        <input asp-for="Category" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" placeholder=" " required />
+                        <span asp-validation-for="Category" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-2 mt-2">
+                    <label asp-for="AvailableCopies" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Number of Copies</label>
+                    <input asp-for="AvailableCopies" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" type="number" min="1" required />
+                    <span asp-validation-for="AvailableCopies" class="font-label-sm text-label-sm text-error mt-1 block"></span>
+                </div>
+                
+                <button type="submit" class="mt-8 w-full py-3 border border-secondary bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-widest hover:bg-transparent hover:text-secondary transition-colors duration-300">
+                    Add Book
+                </button>
+            </form>
+            
+            <div class="mt-8 text-center">
+                <a asp-action="GetAllBooks" class="font-label-sm text-label-sm text-secondary uppercase tracking-widest hover:underline flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span> Back to All Books
+                </a>
+            </div>
+        </div>
+    </section>
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

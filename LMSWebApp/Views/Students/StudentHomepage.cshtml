@@ -1,8 +1,139 @@
-﻿
+@model DataAccessLayer.Models.Students
 @{
-    ViewData["Title"] = "StudentHomepage";
+    ViewData["Title"] = "My Profile";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
+
+    var gender = Model?.Gender?.ToLower() ?? "";
+    var avatarUrl = gender == "female"
+        ? "https://api.dicebear.com/9.x/avataaars/svg?seed=Jessica&backgroundColor=ffd5dc&top=longHairStraight&accessories=blank&clotheColor=pastelRed"
+        : "https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=c0e8ff&top=shortHairShortFlat&accessories=blank&clotheColor=pastelBlue";
+
+    var genres = (Model?.FavoriteGenres ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 }
 
-<h1>StudentHomepage</h1>
+<header class="mb-stack-lg text-center md:text-left">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">My Profile</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">Your personal details and reading interests.</p>
+</header>
 
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-book">
+
+    <!-- Profile Card -->
+    <section class="lg:col-span-12 bg-surface deckle-edge p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAclZa0bbdz5zHtoem23AsD875Es9fom2AGaIVOJozlWWRYiaTh-B-RIE7EOIV6h8k_9irSuuacGTQ36o4U8k3iM5zkUA-akpCnJMD25avlBuNPUfrGH_TdC9snBzZTdwmTsYchGnu4xDQpRd4Jdxa8S9CaMeC5sH0dyMg9yjIFGvUohJdqXMVh_WUKGy1AI7WBs1Svi9R0TL6s6tDDMSexPOLhUSA-2DgQK_GsvSOWniJkJK7MzK9Uh1JEfOsK33Sb8HVTD_A6iAk'); background-size: cover; mix-blend-mode: multiply;"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
+
+            <!-- Avatar -->
+            <div class="shrink-0 flex flex-col items-center">
+                <div class="w-36 h-36 rounded-full bg-surface-container-high flex items-center justify-center shadow-xl border-4 border-secondary/30 overflow-hidden relative">
+                    <img src="@avatarUrl" alt="Profile Avatar" class="w-full h-full object-cover" />
+                    <div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-secondary border-2 border-surface flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-secondary text-sm" data-icon="verified">verified</span>
+                    </div>
+                </div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant mt-3 uppercase tracking-widest">@(gender == "female" ? "Female" : gender == "male" ? "Male" : "Not Set")</span>
+            </div>
+
+            <!-- Info -->
+            <div class="flex-1 w-full">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                    <div>
+                        <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1">Student Profile</p>
+                        <h2 class="font-headline-md text-headline-md text-primary">@(Model?.FullName ?? "—")</h2>
+                    </div>
+                    <a asp-action="EditProfile" class="mt-4 md:mt-0 inline-flex items-center gap-2 px-6 py-3 border border-secondary text-secondary font-label-sm text-label-sm uppercase tracking-widest hover:bg-secondary hover:text-on-secondary transition-colors duration-300">
+                        <span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                        Edit Profile
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                    <div class="ledger-line pb-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Roll Number</span>
+                        <span class="font-body-lg text-body-lg text-primary">@(Model?.RollNo ?? "—")</span>
+                    </div>
+                    <div class="ledger-line pb-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Department</span>
+                        <span class="font-body-lg text-body-lg text-primary">@(Model?.Department ?? "—")</span>
+                    </div>
+                    <div class="ledger-line pb-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Batch</span>
+                        <span class="font-body-lg text-body-lg text-primary">@(Model?.Batch ?? "Not set")</span>
+                    </div>
+                    <div class="ledger-line pb-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Gender</span>
+                        <span class="font-body-lg text-body-lg text-primary">@(string.IsNullOrEmpty(Model?.Gender) ? "Not set" : Model.Gender)</span>
+                    </div>
+                    <div class="ledger-line pb-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Phone Number</span>
+                        <span class="font-body-lg text-body-lg text-primary">@(string.IsNullOrEmpty(Model?.PhoneNumber) ? "Not set" : Model.PhoneNumber)</span>
+                    </div>
+                    <div class="ledger-line pb-3">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Address</span>
+                        <span class="font-body-lg text-body-lg text-primary">@(string.IsNullOrEmpty(Model?.Address) ? "Not set" : Model.Address)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Genres -->
+    <section class="lg:col-span-5 bg-surface deckle-edge p-8 flex flex-col">
+        <h3 class="font-headline-md text-headline-md text-primary mb-2 flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary" data-icon="interests">interests</span>
+            My Interests
+        </h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Genres you enjoy reading.</p>
+
+        @if (genres.Length > 0)
+        {
+            <div class="flex flex-wrap gap-2">
+                @foreach (var g in genres)
+                {
+                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary border border-secondary/30 px-4 py-2 bg-secondary-container/20 hover:bg-secondary-container transition-colors">@g</span>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="font-body-md text-body-md text-on-surface-variant italic">No genres selected yet. <a asp-action="EditProfile" class="text-secondary hover:underline">Add some!</a></p>
+        }
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="lg:col-span-7 bg-primary text-on-primary p-8 deckle-edge border-primary relative">
+        <div class="absolute top-0 right-0 p-4 opacity-20">
+            <span class="material-symbols-outlined text-6xl" data-icon="auto_stories">auto_stories</span>
+        </div>
+        <div class="relative z-10 h-full flex flex-col">
+            <h3 class="font-headline-md text-headline-md text-secondary mb-2">Quick Actions</h3>
+            <p class="font-body-md text-body-md text-on-primary-fixed-variant mb-6">Jump to your favorite sections.</p>
+
+            <div class="flex-1 flex flex-col gap-4">
+                <a asp-action="GetAllBooks" class="flex items-center gap-4 p-4 border border-surface-tint/30 hover:bg-surface-tint/20 transition-colors">
+                    <span class="material-symbols-outlined text-secondary text-2xl" data-icon="search">search</span>
+                    <div>
+                        <span class="font-body-lg text-body-lg text-on-primary block">Browse All Books</span>
+                        <span class="font-label-sm text-label-sm text-on-primary-fixed-variant">Find and request any book in the library</span>
+                    </div>
+                </a>
+                <a asp-action="GetBooksByStudentId" class="flex items-center gap-4 p-4 border border-surface-tint/30 hover:bg-surface-tint/20 transition-colors">
+                    <span class="material-symbols-outlined text-secondary text-2xl" data-icon="menu_book">menu_book</span>
+                    <div>
+                        <span class="font-body-lg text-body-lg text-on-primary block">My Books</span>
+                        <span class="font-label-sm text-label-sm text-on-primary-fixed-variant">View your borrowed and requested books</span>
+                    </div>
+                </a>
+                <a asp-action="RequestBook" class="flex items-center gap-4 p-4 border border-surface-tint/30 hover:bg-surface-tint/20 transition-colors">
+                    <span class="material-symbols-outlined text-secondary text-2xl" data-icon="post_add">post_add</span>
+                    <div>
+                        <span class="font-body-lg text-body-lg text-on-primary block">Request a Book</span>
+                        <span class="font-label-sm text-label-sm text-on-primary-fixed-variant">Submit a new borrow request</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>

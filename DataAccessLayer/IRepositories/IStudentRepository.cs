@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Models;
+using DataAccessLayer.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +12,7 @@ namespace DataAccessLayer.Interfaces
      	Task<Students> RegisterAsync(Students student);
         Task<bool> AuthenticateByRollNoAsync(string RollNo);
         Task<int?> GetStudentIdByRollNoAsync(string rollNo);
-      
+        Task<Students?> GetStudentByIdAsync(int studentId);
+        Task<Students> UpdateStudentAsync(Students student);
     }
 }

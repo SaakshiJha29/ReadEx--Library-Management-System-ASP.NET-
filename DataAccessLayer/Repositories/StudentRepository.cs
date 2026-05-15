@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.AppDatabase;
+using DataAccessLayer.AppDatabase;
 using DataAccessLayer.Interfaces;
 using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +34,30 @@ namespace DataAccessLayer.Repositories
                 .Where(s => s.RollNo == rollNo)
                 .Select(s => (int?)s.StudentID)
                 .FirstOrDefaultAsync();
+        }
+
+        public async Task<Students?> GetStudentByIdAsync(int studentId)
+        {
+            return await _context.Students
+                .FirstOrDefaultAsync(s => s.StudentID == studentId);
+        }
+
+        public async Task<Students> UpdateStudentAsync(Students student)
+        {
+            var existing = await _context.Students.FindAsync(student.StudentID);
+            if (existing == null)
+                throw new ArgumentException("Student not found.");
+
+            existing.FullName = student.FullName;
+            existing.Department = student.Department;
+            existing.Gender = student.Gender;
+            existing.Batch = student.Batch;
+            existing.Address = student.Address;
+            existing.PhoneNumber = student.PhoneNumber;
+            existing.FavoriteGenres = student.FavoriteGenres;
+
+            await _context.SaveChangesAsync();
+            return existing;
         }
     }
 }

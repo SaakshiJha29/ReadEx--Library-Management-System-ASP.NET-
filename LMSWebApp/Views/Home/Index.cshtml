@@ -1,8 +1,55 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Main Content: The Editorial Layout -->
+<main class="max-w-7xl mx-auto px-margin-page py-stack-lg flex flex-col md:flex-row gap-gutter-book relative">
+    
+    <!-- Floating Fragment Decor -->
+    <img alt="Floating torn manuscript pages in a sunlit room, sepia tones" class="absolute -left-20 top-20 w-64 h-auto opacity-30 mix-blend-multiply pointer-events-none transform -rotate-12" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjIqhR2x_YQ5wdEv3mhy9vfWbnfShNiJ5VydXyWT2Na7K6x0trPDQAyVjbcmWsIZiq5okSn4Q3akveABGzOJdLN7MRsjxWN4T7YkXh3O6qR3ATmlOdvl4Ht6fijBNNt5GBhHMSGJs63QJY6qDndZ9I42eru1ZG-4jROxQuVVOgAL6Nt9g0KOcCkEQCVwXjkvsbYvy-kZE_5wwS4CVDmj6YzjA_t8cgTiISM2aNUpEop5h70HqHB9ARhdKtEWnkfhctsYBznOB9a4M" />
+    
+    <!-- Left Column: Experimental Typography -->
+    <div class="w-full md:w-1/2 flex flex-col justify-center relative z-10">
+        <h2 class="font-display-lg text-display-lg text-primary mb-stack-md relative">
+            <span class="absolute -left-10 top-0 text-secondary-fixed-dim text-8xl opacity-20 font-serif">"</span>
+            Smarter Library, Smarter You
+        </h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg leading-relaxed max-w-md">
+            An elegant evolution of the library experience. Where every interaction is a new chapter in discovery.
+        </p>
+        <div class="flex gap-4">
+            <a asp-controller="Students" asp-action="RegisterStudents" class="bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-widest px-8 py-4 hover:bg-primary-container transition-colors duration-300 shadow-lg text-center inline-block">
+                Get Started
+            </a>
+        </div>
+    </div>
+    
+    <!-- Right Column: Asymmetrical Imagery & Stats -->
+    <div class="w-full md:w-1/2 grid grid-cols-2 gap-4 relative z-10 mt-stack-lg md:mt-0">
+        <div class="col-span-1 pt-12">
+            <div class="deckle-edge bg-surface-container-lowest p-stack-md mb-4 aspect-[3/4] relative overflow-hidden group">
+                <img alt="Close-up of an antique leather book" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800" />
+                <div class="absolute inset-0 bg-gradient-to-t from-tertiary/80 to-transparent flex items-end p-stack-sm">
+                    <span class="text-on-tertiary font-label-sm text-label-sm uppercase tracking-widest">Rare Collections</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-span-1">
+            <div class="deckle-edge bg-surface-container-low p-stack-md h-full flex flex-col justify-between">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-stack-sm">import_contacts</span>
+                <div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-2">Curated Collections</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Explore our hand-picked collection of books across many genres.</p>
+                </div>
+                <div class="fine-line-gold w-1/2 mt-stack-md"></div>
+            </div>
+        </div>
+        
+        <div class="col-span-2 deckle-edge bg-secondary text-on-secondary p-stack-lg text-center mt-4">
+            <h4 class="font-headline-md text-headline-md italic mb-2">Over 5,000 Volumes</h4>
+            <p class="font-label-sm text-label-sm uppercase tracking-widest opacity-80">Organized & Ready to Borrow</p>
+        </div>
+    </div>
+    
+</main>

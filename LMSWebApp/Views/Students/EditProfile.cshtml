@@ -1,0 +1,192 @@
+@model DataAccessLayer.Models.Students
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+
+    var selectedGenres = (Model?.FavoriteGenres ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    var allGenres = new[] {
+        "Fiction", "Non-Fiction", "Science Fiction", "Fantasy", "Mystery",
+        "Thriller", "Romance", "Biography", "History", "Science",
+        "Technology", "Self-Help", "Poetry", "Philosophy", "Comics",
+        "Horror", "Adventure", "Drama", "Education", "Art"
+    };
+
+    var gender = Model?.Gender?.ToLower() ?? "";
+    var avatarUrl = gender == "female"
+        ? "https://api.dicebear.com/9.x/avataaars/svg?seed=Jessica&backgroundColor=ffd5dc&top=longHairStraight&accessories=blank&clotheColor=pastelRed"
+        : "https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=c0e8ff&top=shortHairShortFlat&accessories=blank&clotheColor=pastelBlue";
+}
+
+<header class="mb-stack-lg text-center md:text-left mt-stack-md">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="edit">edit</span>
+        Edit Profile
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">Update your personal details and reading interests.</p>
+</header>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="w-full text-center text-primary mb-8 border border-secondary p-4 bg-secondary-container/20">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div class="flex justify-center w-full">
+    <section class="bg-surface p-8 md:p-12 deckle-edge shadow-xl relative overflow-hidden w-full max-w-3xl flex flex-col items-center">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAclZa0bbdz5zHtoem23AsD875Es9fom2AGaIVOJozlWWRYiaTh-B-RIE7EOIV6h8k_9irSuuacGTQ36o4U8k3iM5zkUA-akpCnJMD25avlBuNPUfrGH_TdC9snBzZTdwmTsYchGnu4xDQpRd4Jdxa8S9CaMeC5sH0dyMg9yjIFGvUohJdqXMVh_WUKGy1AI7WBs1Svi9R0TL6s6tDDMSexPOLhUSA-2DgQK_GsvSOWniJkJK7MzK9Uh1JEfOsK33Sb8HVTD_A6iAk'); background-size: cover; mix-blend-mode: multiply;"></div>
+
+        <div class="relative z-10 w-full">
+
+            <!-- Avatar Preview -->
+            <div class="flex justify-center mb-8">
+                <div id="avatarPreview" class="w-28 h-28 rounded-full bg-surface-container-high flex items-center justify-center shadow-lg border-4 border-secondary/30 overflow-hidden">
+                    <img id="avatarImg" src="@avatarUrl" alt="Avatar" class="w-full h-full object-cover" />
+                </div>
+            </div>
+
+            <form asp-action="EditProfile" method="post" class="w-full flex flex-col gap-6">
+                <div asp-validation-summary="ModelOnly" class="text-error mb-3 font-label-sm uppercase tracking-widest"></div>
+
+                <!-- Name (editable) -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="FullName" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Full Name</label>
+                    <input asp-for="FullName" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" required />
+                </div>
+
+                <!-- Roll No (read-only) -->
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Roll Number</label>
+                    <input type="text" value="@Model?.RollNo" class="w-full bg-surface-variant/30 border-0 border-b border-outline/30 py-2 text-on-surface-variant font-body-lg text-body-lg cursor-not-allowed" disabled />
+                    <span class="font-label-sm text-label-sm text-on-surface-variant italic mt-1">Roll number cannot be changed.</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Department -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Department" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Department</label>
+                        <select asp-for="Department" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" required>
+                            <option value="">Select department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Gender" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Gender</label>
+                        <select asp-for="Gender" id="genderSelect" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Batch -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Batch" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Batch / Year</label>
+                        <input asp-for="Batch" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" placeholder="e.g. 2024-2028" />
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="PhoneNumber" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Phone Number</label>
+                        <input asp-for="PhoneNumber" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" placeholder="e.g. 9876543210" type="tel" />
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Address" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Address</label>
+                    <input asp-for="Address" class="w-full bg-transparent border-0 border-b border-secondary/50 py-2 text-primary font-body-lg text-body-lg focus:ring-0 focus:border-secondary transition-colors" placeholder="Your address" />
+                </div>
+
+                <!-- Favorite Genres -->
+                <div class="flex flex-col gap-3 mt-4 p-6 bg-surface-variant/20 border border-secondary/20">
+                    <label class="font-label-sm text-label-sm text-primary uppercase tracking-widest flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-lg text-secondary" data-icon="interests">interests</span>
+                        Favorite Genres
+                    </label>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-3">Select the genres you enjoy reading. Pick as many as you like!</p>
+
+                    <input type="hidden" name="FavoriteGenres" id="favoriteGenresHidden" value="@Model?.FavoriteGenres" />
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="genreGrid">
+                        @foreach (var g in allGenres)
+                        {
+                            var isSelected = selectedGenres.Contains(g);
+                            <button type="button"
+                                    class="genre-btn font-label-sm text-label-sm uppercase tracking-widest px-3 py-2 border transition-all duration-200 text-center @(isSelected ? "bg-secondary text-on-secondary border-secondary" : "bg-transparent text-on-surface-variant border-outline/30 hover:border-secondary hover:text-secondary")"
+                                    data-genre="@g"
+                                    onclick="toggleGenre(this)">
+                                @g
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="flex flex-col md:flex-row gap-4 mt-6">
+                    <button type="submit" class="flex-1 py-3 border border-secondary bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-widest hover:bg-transparent hover:text-secondary transition-colors duration-300">
+                        Save Changes
+                    </button>
+                    <a asp-action="StudentHomepage" class="flex-1 py-3 border border-outline text-on-surface-variant font-label-sm text-label-sm uppercase tracking-widest hover:bg-surface-variant transition-colors duration-300 text-center">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center">
+                <a asp-action="StudentHomepage" class="font-label-sm text-label-sm text-secondary uppercase tracking-widest hover:underline flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span> Back to Profile
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        // Genre toggle logic
+        function toggleGenre(btn) {
+            btn.classList.toggle('bg-secondary');
+            btn.classList.toggle('text-on-secondary');
+            btn.classList.toggle('border-secondary');
+            btn.classList.toggle('bg-transparent');
+            btn.classList.toggle('text-on-surface-variant');
+            btn.classList.toggle('border-outline/30');
+            updateHiddenField();
+        }
+
+        function updateHiddenField() {
+            const selected = [];
+            document.querySelectorAll('.genre-btn').forEach(btn => {
+                if (btn.classList.contains('bg-secondary')) {
+                    selected.push(btn.getAttribute('data-genre'));
+                }
+            });
+            document.getElementById('favoriteGenresHidden').value = selected.join(',');
+        }
+
+        // Avatar preview on gender change
+        document.getElementById('genderSelect').addEventListener('change', function () {
+            const img = document.getElementById('avatarImg');
+            if (this.value === 'Female') {
+                img.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jessica&backgroundColor=ffd5dc&top=longHairStraight&accessories=blank&clotheColor=pastelRed';
+            } else {
+                img.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=c0e8ff&top=shortHairShortFlat&accessories=blank&clotheColor=pastelBlue';
+            }
+        });
+    </script>
+}

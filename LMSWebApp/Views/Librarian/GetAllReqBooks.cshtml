@@ -1,60 +1,79 @@
-﻿@model IEnumerable<DataAccessLayer.Models.BookRequest>
+@model IEnumerable<DataAccessLayer.Models.BookRequest>
 
 @{
-    ViewData["Title"] = "GetAllReqBooks";
+    ViewData["Title"] = "Book Requests";
     Layout = "~/Views/Shared/_LibrarianLayout.cshtml";
 }
 
-<h4> All Requested Books</h4>
+<header class="mb-stack-lg text-center md:text-left mt-stack-md">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="approval">approval</span>
+        Book Requests
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">Review and approve or reject student book requests.</p>
+</header>
 
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                Assigned Students
-            </th>
-            <th>
-                Assigned Book
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FromDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ToDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.RequestStatus)
-            </th>
-           
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.AssignedStudents.FullName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.AssignedBook.Title)
-                </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.FromDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ToDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.RequestStatus)
-            </td>
-           
-            <td>
-                    <a asp-action="AssignRejBook" asp-route-id="@item.Id">Assign / Reject Book</a> |
-            
-                @* <a asp-action="Delete" asp-route-id="@item.Id">Reject Book</a> *@
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<section class="bg-surface p-8 deckle-edge shadow-xl flex flex-col relative overflow-hidden">
+    <div class="overflow-x-auto relative z-10 w-full">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/4">Student Name</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/4">Book Title</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/6">Dates</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/6 text-center">Status</th>
+                    <th class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pb-4 ledger-line w-1/6 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="font-body-md text-body-md text-primary italic">
+            @foreach (var item in Model) {
+                <tr class="hover:bg-secondary-container/10 transition-colors">
+                    <td class="py-4 ledger-line">
+                        <span class="font-body-lg font-bold not-italic flex items-center gap-2">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="person">person</span>
+                            @(item.AssignedStudents?.FullName)
+                        </span>
+                    </td>
+                    <td class="py-4 ledger-line text-on-surface-variant">
+                        <span class="font-bold not-italic">@(item.AssignedBook?.Title)</span>
+                    </td>
+                    <td class="py-4 ledger-line text-on-surface-variant text-sm">
+                        <div class="not-italic">
+                            <div><strong class="font-label-sm uppercase tracking-widest text-secondary">Out:</strong> @(item.FromDate?.ToString("MMM dd") ?? "—")</div>
+                            <div><strong class="font-label-sm uppercase tracking-widest text-secondary">In:</strong> @(item.ToDate?.ToString("MMM dd") ?? "—")</div>
+                        </div>
+                    </td>
+                    <td class="py-4 ledger-line text-center">
+                        @{
+                            var status = item.RequestStatus?.ToLower();
+                            if (status == "pending") {
+                                <span class="font-label-sm uppercase tracking-widest text-secondary border border-secondary/30 px-3 py-1 bg-surface-variant/50 not-italic">Pending</span>
+                            } else if (status == "approved") {
+                                <span class="font-label-sm uppercase tracking-widest text-primary bg-primary-fixed px-3 py-1 not-italic">Approved</span>
+                            } else if (status == "rejected") {
+                                <span class="font-label-sm uppercase tracking-widest text-error border border-error/50 px-3 py-1 not-italic">Rejected</span>
+                            } else if (status == "returned") {
+                                <span class="font-label-sm uppercase tracking-widest text-on-surface-variant border border-outline px-3 py-1 not-italic opacity-70">Returned</span>
+                            } else {
+                                <span class="font-label-sm uppercase tracking-widest text-secondary not-italic">@Html.DisplayFor(modelItem => item.RequestStatus)</span>
+                            }
+                        }
+                    </td>
+                    <td class="py-4 ledger-line text-right">
+                        <a asp-action="AssignRejBook" asp-route-id="@item.Id" class="text-secondary hover:underline font-label-sm uppercase tracking-widest not-italic flex items-center justify-end gap-1">
+                            Process <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+                        </a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any()) {
+                <tr>
+                    <td colspan="5" class="py-8 text-center text-on-surface-variant">
+                        No pending book requests found.
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

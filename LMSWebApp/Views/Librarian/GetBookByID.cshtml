@@ -1,43 +1,67 @@
-﻿@model DataAccessLayer.Models.Book
+@model DataAccessLayer.Models.Book
 
 @{
-    ViewData["Title"] = "GetBookByID";
+    ViewData["Title"] = "Book Details";
     Layout = "~/Views/Shared/_LibrarianLayout.cshtml";
 }
 
-<h1>GetBookByID</h1>
+<header class="mb-stack-lg text-center md:text-left mt-stack-md">
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 tracking-tight flex items-center gap-4 justify-center md:justify-start">
+        <span class="material-symbols-outlined text-secondary text-4xl" data-icon="menu_book">menu_book</span>
+        Book Details
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant italic">View the details of this book.</p>
+</header>
 
-<div>
-    <h4>Book</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Title)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Title)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Category)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Author)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Author)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AvailableCopies)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AvailableCopies)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="UpdateBook" asp-route-id="@Model?.BookId">Edit</a> |
-    <a asp-action="GetAllBooks">Back to List</a>
+<div class="flex justify-center w-full">
+    <section class="bg-surface deckle-edge shadow-xl relative overflow-hidden w-full max-w-2xl flex flex-col">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAclZa0bbdz5zHtoem23AsD875Es9fom2AGaIVOJozlWWRYiaTh-B-RIE7EOIV6h8k_9irSuuacGTQ36o4U8k3iM5zkUA-akpCnJMD25avlBuNPUfrGH_TdC9snBzZTdwmTsYchGnu4xDQpRd4Jdxa8S9CaMeC5sH0dyMg9yjIFGvUohJdqXMVh_WUKGy1AI7WBs1Svi9R0TL6s6tDDMSexPOLhUSA-2DgQK_GsvSOWniJkJK7MzK9Uh1JEfOsK33Sb8HVTD_A6iAk'); background-size: cover; mix-blend-mode: multiply;"></div>
+
+        <!-- Top Header Portion of the Card -->
+        <div class="relative z-10 bg-primary-container/5 border-b border-secondary/20 p-8 md:p-12 text-center flex flex-col items-center">
+            <span class="material-symbols-outlined text-secondary opacity-70 mb-4" data-icon="book_4" style="font-size: 5rem;">book_4</span>
+            <h3 class="font-display-lg text-headline-md text-primary mb-2">@Html.DisplayFor(model => model.Title)</h3>
+            <span class="font-label-sm uppercase tracking-widest text-secondary border border-secondary/30 px-3 py-1 bg-surface mt-2">
+                @Html.DisplayFor(model => model.Category)
+            </span>
+        </div>
+        
+        <!-- Details Portion -->
+        <div class="relative z-10 p-8 md:p-12 flex flex-col gap-6 w-full">
+            <div class="ledger-line pb-4 flex flex-col md:flex-row md:items-center justify-between">
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1 md:mb-0">Author / Creator</span>
+                <span class="font-body-lg text-body-lg text-primary font-bold">@Html.DisplayFor(model => model.Author)</span>
+            </div>
+
+            <div class="ledger-line pb-4 flex flex-col md:flex-row md:items-center justify-between">
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1 md:mb-0">Copies Available</span>
+                <div>
+                    @if (Model?.AvailableCopies > 0) {
+                        <span class="font-label-sm uppercase tracking-widest text-primary bg-primary-fixed px-3 py-1 font-bold">
+                            @Model.AvailableCopies Available
+                        </span>
+                    } else {
+                        <span class="font-label-sm uppercase tracking-widest text-error border border-error/50 px-3 py-1">
+                            Out of Stock
+                        </span>
+                    }
+                </div>
+            </div>
+            
+            <div class="pb-2 flex flex-col md:flex-row md:items-center justify-between">
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1 md:mb-0">Book ID</span>
+                <span class="font-body-md text-body-md text-on-surface-variant italic">#@Model?.BookId</span>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="relative z-10 bg-primary-container/5 border-t border-secondary/20 p-6 flex flex-col md:flex-row justify-end gap-4">
+            <a asp-action="GetAllBooks" class="py-3 px-6 border border-secondary text-secondary font-label-sm text-label-sm uppercase tracking-widest hover:bg-secondary/10 transition-colors duration-300 flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span> All Books
+            </a>
+            <a asp-action="UpdateBook" asp-route-id="@Model?.BookId" class="py-3 px-6 border border-secondary bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-widest hover:bg-transparent hover:text-secondary transition-colors duration-300 flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg" data-icon="edit">edit</span> Edit Book
+            </a>
+        </div>
+    </section>
 </div>

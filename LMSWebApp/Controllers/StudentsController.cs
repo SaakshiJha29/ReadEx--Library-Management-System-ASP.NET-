@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Interfaces;
+using DataAccessLayer.Interfaces;
 using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -105,15 +105,59 @@ namespace LMSWebApp.Controllers
             }
         }
 
-        public IActionResult StudentHomepage()
+        public async Task<IActionResult> StudentHomepage()
         {
-            return View();
+            int studentId = Convert.ToInt32(HttpContext.Session.GetString("StudentRollNo"));
+            var student = await _repo.GetStudentByIdAsync(studentId);
+            if (student == null)
+                return RedirectToAction("Login");
+
+            return View(student);
         }
 
 
         public IActionResult Logout()
         {
             return RedirectToAction("login");
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> EditProfile()
+        {
+            int studentId = Convert.ToInt32(HttpContext.Session.GetString("StudentRollNo"));
+            var student = await _repo.GetStudentByIdAsync(studentId);
+            if (student == null)
+                return RedirectToAction("Login");
+
+            return View(student);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditProfile(Students student)
+        {
+            try
+            {
+                // Preserve the student ID from session
+                int studentId = Convert.ToInt32(HttpContext.Session.GetString("StudentRollNo"));
+                student.StudentID = studentId;
+
+                // Get existing student to preserve RollNo
+                var existing = await _repo.GetStudentByIdAsync(studentId);
+                if (existing == null)
+                    return RedirectToAction("Login");
+
+                student.RollNo = existing.RollNo;
+
+                await _repo.UpdateStudentAsync(student);
+                TempData["SuccessMessage"] = "Profile updated successfully!";
+                return RedirectToAction("StudentHomepage");
+            }
+            catch (Exception)
+            {
+                TempData["SuccessMessage"] = "Something went wrong while updating.";
+                return View(student);
+            }
         }
 
 
@@ -138,7 +182,7 @@ namespace LMSWebApp.Controllers
                 var Books = new BookRequest
                 {
                     BookId = bookRequest.BookId,
-                    StudentID = Convert.ToInt32(HttpContext.Session.GetString("StudentRollNo").ToString()),
+                    StudentID = Convert.ToInt32(HttpContext.Session.GetString("StudentRollNo")),
                     FromDate = bookRequest.FromDate,
                     ToDate = bookRequest.ToDate,
                     RequestStatus = "Pending"
@@ -160,7 +204,7 @@ namespace LMSWebApp.Controllers
         [HttpGet]
         public async Task<IActionResult> GetBooksByStudentId()
         {
-            int studentid =Convert.ToInt32( HttpContext.Session.GetString("StudentRollNo").ToString());
+            int studentid = Convert.ToInt32(HttpContext.Session.GetString("StudentRollNo"));
             var books = await _bookreq.ViewAllRequestedBooksByStudentId(studentid);
             return View(books);
         }
