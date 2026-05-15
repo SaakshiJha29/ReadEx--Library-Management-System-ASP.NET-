@@ -55,7 +55,7 @@ namespace LMSWebApp
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Students}/{action=Login}/{id?}");
+                pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.Run();
         }

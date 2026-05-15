@@ -13,9 +13,7 @@
     };
 
     var gender = Model?.Gender?.ToLower() ?? "";
-    var avatarUrl = gender == "female"
-        ? "https://api.dicebear.com/9.x/avataaars/svg?seed=Jessica&backgroundColor=ffd5dc&top=longHairStraight&accessories=blank&clotheColor=pastelRed"
-        : "https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=c0e8ff&top=shortHairShortFlat&accessories=blank&clotheColor=pastelBlue";
+    var avatarUrl = "https://api.dicebear.com/9.x/avataaars/svg?seed=Student&backgroundColor=d6e3ff";
 }
 
 <header class="mb-stack-lg text-center md:text-left mt-stack-md">
@@ -179,14 +177,5 @@
             document.getElementById('favoriteGenresHidden').value = selected.join(',');
         }
 
-        // Avatar preview on gender change
-        document.getElementById('genderSelect').addEventListener('change', function () {
-            const img = document.getElementById('avatarImg');
-            if (this.value === 'Female') {
-                img.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Jessica&backgroundColor=ffd5dc&top=longHairStraight&accessories=blank&clotheColor=pastelRed';
-            } else {
-                img.src = 'https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=c0e8ff&top=shortHairShortFlat&accessories=blank&clotheColor=pastelBlue';
-            }
-        });
     </script>
 }
