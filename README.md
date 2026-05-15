@@ -2,6 +2,9 @@
 
 Welcome to **Book Verse**, a modern, full-featured Library Management System built with ASP.NET Core MVC. It provides a dedicated portal for students to borrow books and manage their profiles, alongside a robust dashboard for librarians to manage the library's inventory and oversee requests.
 
+<img width="1914" height="1016" alt="Screenshot 2026-05-16 010330" src="https://github.com/user-attachments/assets/a1b1a9da-2cf6-403c-98d8-3a70578027ab" />
+<img width="1919" height="1012" alt="Screenshot 2026-05-16 010356" src="https://github.com/user-attachments/assets/828ea136-0599-4fc1-96a6-fa4ac3ca7721" />
+<img width="1919" height="942" alt="Screenshot 2026-05-16 010346" src="https://github.com/user-attachments/assets/c53e5588-766d-4d66-a256-b516ee1f6353" />
 ---
 
 ## 🌟 Key Features
