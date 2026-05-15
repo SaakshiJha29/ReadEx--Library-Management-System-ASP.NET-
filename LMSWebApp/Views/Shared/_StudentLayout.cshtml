@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Book Hub - Student Portal</title>
+    <title>Book Verse - Student Portal</title>
     
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
@@ -118,7 +118,7 @@
     <header class="bg-surface text-primary font-display-lg text-display-lg-mobile docked full-width top-0 border-b-2 border-secondary flat no shadows transition-all duration-300 ease-in-out flex justify-between items-center w-full px-margin-mobile md:px-margin-page h-20 sticky z-40 hidden md:flex">
         <div class="flex items-center gap-4">
             <span class="material-symbols-outlined text-3xl" data-icon="menu_book">menu_book</span>
-            <span class="font-display-lg text-display-lg-mobile text-primary tracking-tight">Book Hub</span>
+            <span class="font-display-lg text-display-lg-mobile text-primary tracking-tight">Book Verse</span>
         </div>
         <div class="flex items-center gap-8">
             <nav class="flex gap-6">
@@ -186,12 +186,12 @@
     <!-- Footer -->
     <footer class="bg-primary text-secondary font-label-sm text-label-sm uppercase tracking-widest font-display-lg text-headline-md w-full py-stack-md border-t-2 border-secondary flat opacity-80 hover:opacity-100 flex flex-col md:flex-row justify-between items-center px-margin-page mt-auto pb-24 md:pb-stack-md z-10 relative">
         <div class="mb-4 md:mb-0 text-center md:text-left">
-            <span class="font-label-sm text-label-sm text-secondary-fixed">© 2024 BOOK HUB • STUDENT PORTAL</span>
+            <span class="font-label-sm text-label-sm text-secondary-fixed">© 2026 BOOK VERSE • STUDENT PORTAL<br>made by Saakshi Jha</span>
         </div>
         <div class="flex gap-6">
-            <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-on-primary transition-opacity" href="#">Borrowing Policy</a>
-            <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-on-primary transition-opacity" href="#">Privacy Policy</a>
-            <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-on-primary transition-opacity" href="#">Terms of Use</a>
+            <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-on-primary transition-opacity" asp-controller="Home" asp-action="BorrowingPolicy">Borrowing Policy</a>
+            <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-on-primary transition-opacity" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-on-primary transition-opacity" asp-controller="Home" asp-action="TermsOfUse">Terms of Use</a>
         </div>
     </footer>
 

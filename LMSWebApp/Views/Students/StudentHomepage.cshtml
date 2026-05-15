@@ -4,7 +4,8 @@
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
 
     var gender = Model?.Gender?.ToLower() ?? "";
-    var avatarUrl = "https://api.dicebear.com/9.x/avataaars/svg?seed=Student&backgroundColor=d6e3ff";
+    var seed = string.IsNullOrEmpty(Model?.FullName) ? "Student" : Uri.EscapeDataString(Model.FullName);
+    var avatarUrl = $"https://api.dicebear.com/9.x/initials/svg?seed={seed}&backgroundColor=d6e3ff&textColor=1a1a1a";
 
     var genres = (Model?.FavoriteGenres ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 }

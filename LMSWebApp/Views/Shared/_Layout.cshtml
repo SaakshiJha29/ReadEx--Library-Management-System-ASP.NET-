@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Book Hub</title>
+    <title>@ViewData["Title"] - Book Verse</title>
     
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
@@ -143,7 +143,7 @@
                 <button class="text-on-surface-variant hover:text-secondary transition-all duration-300 active:scale-95 opacity-80">
                     <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu_book</span>
                 </button>
-                <a asp-controller="Home" asp-action="Index" class="font-headline-md text-headline-md text-primary uppercase tracking-widest hover:text-secondary transition-colors">Book Hub</a>
+                <a asp-controller="Home" asp-action="Index" class="font-headline-md text-headline-md text-primary uppercase tracking-widest hover:text-secondary transition-colors">Book Verse</a>
             </div>
             
             <nav class="hidden md:flex gap-8 items-center">
@@ -165,11 +165,13 @@
     <!-- Footer -->
     <footer class="bg-tertiary-container w-full py-stack-lg px-margin-page flex flex-col md:flex-row justify-between items-center text-center md:text-left border-t-2 border-secondary-fixed-variant mt-stack-lg">
         <div class="mb-stack-md md:mb-0">
-            <span class="font-headline-md text-headline-md italic text-on-tertiary-container">Book Hub</span>
-            <p class="font-body-md text-body-md text-on-tertiary-container opacity-70 mt-2">© 2024 Book Hub. All rights reserved.</p>
+            <span class="font-headline-md text-headline-md italic text-on-tertiary-container">Book Verse</span>
+            <p class="font-body-md text-body-md text-on-tertiary-container opacity-70 mt-2">© 2026 Book Verse. All rights reserved.<br>made by Saakshi Jha</p>
         </div>
         <nav class="flex gap-6 flex-wrap justify-center">
+                <a class="font-label-sm text-label-sm text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-secondary-fixed transition-opacity uppercase tracking-widest" asp-controller="Home" asp-action="BorrowingPolicy">Borrowing Policy</a>
                 <a class="font-label-sm text-label-sm text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-secondary-fixed transition-opacity uppercase tracking-widest" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+                <a class="font-label-sm text-label-sm text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-secondary-fixed transition-opacity uppercase tracking-widest" asp-controller="Home" asp-action="TermsOfUse">Terms of Use</a>
         </nav>
     </footer>
 
